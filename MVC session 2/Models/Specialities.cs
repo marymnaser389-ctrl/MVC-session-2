@@ -1,0 +1,5 @@
+﻿namespace MVC_session_2.Models
+{
+    public enum Specialities { GeneralFitness = 1, Yoga, Boxing, CrossFit }    
+    }
+
