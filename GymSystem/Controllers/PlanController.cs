@@ -1,22 +1,20 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using MVC_session_2.Models;
-using MVC_session_2.MyGymDbContext;
+using MVC_session_2.Repositories.Interfaces;
 
 namespace MVC_session_2.Controllers
 {
     public class PlanController : Controller
     {
-        private readonly GymDbContext _context;
+        private readonly IPlanRepository planRepository;
 
-        public PlanController(GymDbContext context)
+        public PlanController(IPlanRepository repository)
         {
-            _context = context;
+            planRepository = repository;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            List<Plan> plans = _context.Plans.ToList();
-
+            var plans = await planRepository.GetAllPlanAsync();
             return View(plans);
         }
     }

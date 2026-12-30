@@ -1,4 +1,7 @@
+using Microsoft.EntityFrameworkCore;
 using MVC_session_2.MyGymDbContext;
+using MVC_session_2.Repositories.Classes;
+using MVC_session_2.Repositories.Interfaces;
 
 namespace MVC_session_2
 {
@@ -11,6 +14,27 @@ namespace MVC_session_2
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<GymDbContext>();
+            //builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            //builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+
+            #region Repository
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddDbContext<GymDbContext>(option =>
+                option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            #endregion
+
+
+
+            builder.Services.AddDbContext<GymDbContext>(option =>
+    option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+
+
+
+
+
 
             var app = builder.Build();
 
