@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="MVC session 2/MVC session 2.csproj" />
+  <Folder Name="/GymSystem/">
+    <Project Path="GymSystem/GymSystem.MVC.csproj" />
+  </Folder>
 </Solution>
